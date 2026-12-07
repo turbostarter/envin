@@ -35,7 +35,7 @@ jobs:
       - name: Configure npm auth
         uses: actions/setup-node@v7
         with:
-          node-version: 22.x
+          node-version: 26.x
           registry-url: https://registry.npmjs.org/
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

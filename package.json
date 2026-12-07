@@ -10,7 +10,7 @@
     "react-dom": "19.2.1",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
-    "@types/node": "22.15.28",
+    "@types/node": "26.6.11",
     "next": "16.0.7",
     "postcss": "8.5.6",
     "lucide-react": "0.556.0",
@@ -46,6 +46,6 @@
   },
   "packageManager": "bun@1.2.13",
   "engines": {
-    "node": ">=22.15.0"
+    "node": ">=26.0.0"
   }
 }
