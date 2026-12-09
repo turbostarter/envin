@@ -32,8 +32,12 @@ for await (const configFilePath of standaloneConfigGlob.scan({ cwd: exampleConfi
 	exampleScripts.push([`dev:preview:${configName}:${configFileName}`, `tsx src/cli/index.ts dev --config=${path.relative(packageRoot, configFilePath)}`]);
 }
 
+// Sort the scripts alphabetically by name to keep the package.json organized
 exampleScripts.sort((a, b) => a[0].localeCompare(b[0]));
 
+// Update the scripts in packages/cli/package.json with the new example scripts
+// This reads the existing scripts, excludes `dev:preview:*` scripts, and then
+// splices the new example scripts into the list after the `dev:preview` script.
 const cliPackageJsonPath = path.resolve(__dirname, "../package.json");
 const cliPackageJson = JSON.parse(fs.readFileSync(cliPackageJsonPath, "utf-8"));
 const allScripts = Object.entries(cliPackageJson.scripts).filter(([name]) => !name.startsWith("dev:preview:"));
