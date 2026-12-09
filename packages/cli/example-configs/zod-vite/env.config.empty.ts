@@ -9,5 +9,5 @@ export default defineEnv({
     PROD: undefined,
     DEV: undefined,
     SSR: undefined,
-  }
+  },
 });

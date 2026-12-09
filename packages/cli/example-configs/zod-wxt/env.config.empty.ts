@@ -11,5 +11,5 @@ export default defineEnv({
     SAFARI: undefined,
     EDGE: undefined,
     OPERA: undefined,
-  }
+  },
 });
