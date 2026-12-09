@@ -153,6 +153,50 @@ test("can pass number and booleans", () => {
   });
 });
 
+test("can omit optional url", () => {
+  const env = defineEnv({
+    server: {
+      POSTGRES_URL: z.url().optional(),
+    },
+    env: {},
+  });
+
+  expectTypeOf(env).toMatchObjectType<
+    Readonly<{
+      POSTGRES_URL?: string | undefined;
+    }>
+  >();
+
+  expect(env).toMatchObject({
+    POSTGRES_URL: undefined,
+  });
+});
+
+test("can omit a url declared optional by extension", () => {
+  const databasePreset = {
+    id: "database-preset",
+    server: {
+      POSTGRES_URL: z.url().optional(),
+    },
+  } as const satisfies Preset;
+
+  const env = defineEnv({
+    extends: [databasePreset],
+    server: {},
+    env: {},
+  });
+
+  expectTypeOf(env).toMatchObjectType<
+    Readonly<{
+      POSTGRES_URL?: string | undefined;
+    }>
+  >();
+
+  expect(env).toMatchObject({
+    POSTGRES_URL: undefined,
+  });
+});
+
 describe("errors when validation fails", () => {
   test("envs are missing", () => {
     expect(() =>
