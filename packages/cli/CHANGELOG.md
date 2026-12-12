@@ -1,5 +1,13 @@
 # @envin/cli
 
+## 1.3.3
+
+### Patch Changes
+
+- [#103](https://github.com/turbostarter/envin/pull/103) [`6959b57`](https://github.com/turbostarter/envin/commit/6959b570a7ddbf765824d1af5c7f40d3c8d88e5b) Thanks [@Bartek532](https://github.com/Bartek532)! - Treat empty values as missing in the preview, so optional variables are no longer shown as invalid and unset required variables are no longer shown as valid.
+- Updated dependencies []:
+  - envin@1.3.3
+
 ## 1.3.2
 
 ### Patch Changes
