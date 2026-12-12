@@ -19,15 +19,19 @@ export const validate = async (variables: Record<string, unknown>) => {
     };
   }
 
+  const input = Object.fromEntries(
+    Object.entries(variables).filter(([, value]) => value !== ""),
+  );
+
   if ("~standard" in config.env._schema) {
-    const result = await config.env._schema["~standard"].validate(variables);
+    const result = await config.env._schema["~standard"].validate(input);
 
     return {
       issues: result.issues?.map(toIssue) ?? [],
     };
   }
 
-  const result = parseWithDictionary(config.env._schema, variables);
+  const result = parseWithDictionary(config.env._schema, input);
 
   return {
     issues: result.issues?.map(toIssue) ?? [],
