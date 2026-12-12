@@ -1,5 +1,11 @@
 # envin
 
+## 1.3.2
+
+### Patch Changes
+
+- [#99](https://github.com/turbostarter/envin/pull/99) [`fedefc1`](https://github.com/turbostarter/envin/commit/fedefc12a000e915551d1f061695898fc69cef00) Thanks [@dantman](https://github.com/dantman)! - change published package source from minified to unminified
+
 ## 1.3.1
 
 ### Patch Changes
